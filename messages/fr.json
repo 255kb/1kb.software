@@ -4,7 +4,7 @@
     "nav": {
       "solutions": "Services", "products": "Produits", "training": "Formations", "about": "À propos", "contact": "Contact",
       "openMenu": "Ouvrir le menu", "closeMenu": "Fermer le menu", "navigation": "Navigation",
-      "solutionsMenu": { "benefits": "Nos services", "items": { "applicationDevelopment": "Applications et MVP", "codeAudit": "Audits de code et de sécurité", "hostingManagement": "Hébergement et gestion" } }
+      "solutionsMenu": { "benefits": "Nos services", "items": { "applicationDevelopment": "Applications et MVP", "codeAudit": "Audits de code et de sécurité", "hostingManagement": "Hébergement et gestion", "printing3d": "Impression 3D" } }
     },
     "back": "Retour",
     "footer": {
@@ -17,12 +17,13 @@
   "insights": { "title": "Articles", "subtitle": "Aucun article n'est publié pour le moment.", "readMore": "En savoir plus" },
   "solutions": {
     "index": {
-      "hero": { "badge": "De l'idée à la production", "title": "Nos services", "subtitle": "Développez votre application, sécurisez votre code et fiabilisez votre exploitation. Nous accompagnons aussi vos projets assistés par IA et auditons les applications générées par IA." },
+      "hero": { "badge": "De l'idée à la production", "title": "Nos services", "subtitle": "Développez votre application, sécurisez votre code, fiabilisez votre exploitation ou imprimez vos prototypes et boîtiers en 3D. Nous accompagnons aussi vos projets assistés par IA et auditons les applications générées par IA." },
       "cta": "En savoir plus",
       "cards": {
         "applicationDevelopment": { "title": "Applications et MVP", "description": "Du premier prototype à l'application en production : web, mobile, API et outils internes. Développez avec nous ou bénéficiez de conseils et d'un pilotage technique lors d'un développement assisté par IA." },
         "codeAudit": { "title": "Audits de code et de sécurité", "description": "Architecture, sécurité, performance et maintenabilité, y compris pour les applications générées par IA. Repartez avec des constats priorisés et un plan d'amélioration concret." },
-        "hostingManagement": { "title": "Hébergement et gestion de stack", "description": "Déploiement, exploitation et maintenance de vos applications, API et services associés : hébergement, mises en production, supervision, sauvegardes et mises à jour." }
+        "hostingManagement": { "title": "Hébergement et gestion de stack", "description": "Déploiement, exploitation et maintenance de vos applications, API et services associés : hébergement, mises en production, supervision, sauvegardes et mises à jour." },
+        "printing3d": { "title": "Impression 3D", "description": "Impression 3D FDM à la demande au Luxembourg pour prototypes fonctionnels, boîtiers électroniques sur mesure, supports mécaniques, outillage et petites séries." }
       }
     }
   },
@@ -90,7 +91,7 @@
     "home": { "title": "1kB - Développement logiciel", "description": "Développement d'applications, audits de code, hébergement et formations pour développeurs au Luxembourg. Créateurs de Mockoon." },
     "about": { "title": "À propos de 1kB", "description": "Une équipe de développeurs basée au Luxembourg, créant des applications et services modernes." },
     "articles": { "title": "Articles", "description": "Les articles de 1kB." },
-    "solutions": { "title": "Nos services", "description": "Applications et MVP, accompagnement du développement assisté par IA, audits de code et de sécurité, hébergement et gestion de stack." },
+    "solutions": { "title": "Nos services", "description": "Applications et MVP, accompagnement du développement assisté par IA, audits de code et de sécurité, hébergement et gestion de stack, et impression 3D." },
     "contact": { "title": "Nous contacter", "description": "Contactez-nous pour en savoir plus sur nos services. Nous serons ravis de vous aider." },
     "products": { "title": "Nos produits - Mockoon", "description": "Découvrez Mockoon, la façon la plus simple et rapide de concevoir et d'exécuter des API REST simulées." },
     "privacy": { "title": "Politique de confidentialité", "description": "La politique de confidentialité de 1kB." },

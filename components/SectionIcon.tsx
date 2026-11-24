@@ -9,6 +9,7 @@ const paths = {
   api: "M8 5H4v14h4m8-14h4v14h-4M8 12h8m-3-3 3 3-3 3",
   git: "M6 5v10m0 4v-4m12-6v2a4 4 0 0 1-4 4H6M6 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM6 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z",
   server: "M3 3h18v7H3Zm0 11h18v7H3ZM7 6h.01M7 17h.01m4-11h6m-6 11h6",
+  cube: "M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9l8-4.5M12 12v9M12 12L4 7.5",
 } as const;
 
 export type SectionIconName = keyof typeof paths;

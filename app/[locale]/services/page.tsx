@@ -20,6 +20,7 @@ const serviceCards = [
   { key: "applicationDevelopment", slug: "application-development", icon: "code" },
   { key: "codeAudit", slug: "code-audit", icon: "check" },
   { key: "hostingManagement", slug: "hosting-management", icon: "server" },
+  { key: "printing3d", slug: "3d-printing", icon: "cube" },
 ] as const;
 
 export default async function SolutionsPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -33,7 +34,7 @@ export default async function SolutionsPage({ params }: { params: Promise<{ loca
         <h1 className="mt-6 text-balance text-4xl font-semibold tracking-tight sm:text-5xl">{t("hero.title")}</h1>
         <p className="mt-5 text-balance text-lg text-zinc-600 dark:text-zinc-400">{t("hero.subtitle")}</p>
       </div>
-      <div id="benefits" className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div id="benefits" className="mt-16 grid gap-6 sm:grid-cols-2">
         {serviceCards.map(({ key, slug, icon }) => (
           <article key={key} className="flex flex-col rounded-2xl border border-zinc-100 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
             <SectionIcon name={icon} />

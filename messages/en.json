@@ -4,7 +4,7 @@
     "nav": {
       "solutions": "Services", "products": "Products", "training": "Training", "about": "About", "contact": "Contact",
       "openMenu": "Open menu", "closeMenu": "Close menu", "navigation": "Navigation",
-      "solutionsMenu": { "benefits": "Our services", "items": { "applicationDevelopment": "Applications & MVPs", "codeAudit": "Code & security audits", "hostingManagement": "Hosting & management" } }
+      "solutionsMenu": { "benefits": "Our services", "items": { "applicationDevelopment": "Applications & MVPs", "codeAudit": "Code & security audits", "hostingManagement": "Hosting & management", "printing3d": "3D printing" } }
     },
     "back": "Back",
     "footer": {
@@ -17,12 +17,13 @@
   "insights": { "title": "Articles", "subtitle": "No articles are published yet.", "readMore": "Read more" },
   "solutions": {
     "index": {
-      "hero": { "badge": "From idea to production", "title": "Our services", "subtitle": "Build your application, review its code and security, and keep your stack running. We also guide AI-assisted development and audit AI-generated applications." },
+      "hero": { "badge": "From idea to production", "title": "Our services", "subtitle": "Build your application, review its code and security, keep your stack running, or print functional prototypes and enclosures. We also guide AI-assisted development and audit AI-generated applications." },
       "cta": "Learn more",
       "cards": {
         "applicationDevelopment": { "title": "Applications & MVPs", "description": "From a first prototype to a production application: web, mobile, APIs and internal tools. Build with us or get expert guidance and steering during AI-assisted development." },
         "codeAudit": { "title": "Code & security audits", "description": "Review architecture, security, performance and maintainability, including AI-generated applications. Get prioritized findings and a practical improvement plan." },
-        "hostingManagement": { "title": "Hosting & stack management", "description": "Deploy and maintain your applications, APIs and supporting services. We help with hosting choices, releases, monitoring, backups and ongoing updates." }
+        "hostingManagement": { "title": "Hosting & stack management", "description": "Deploy and maintain your applications, APIs and supporting services. We help with hosting choices, releases, monitoring, backups and ongoing updates." },
+        "printing3d": { "title": "3D printing", "description": "On-demand FDM printing in Luxembourg for functional prototypes, custom electronics enclosures, mechanical brackets, workshop tooling, and small batches." }
       }
     }
   },
@@ -90,7 +91,7 @@
     "home": { "title": "1kB - Software development", "description": "Application development, code audits, hosting, and developer training in Luxembourg. Creators of Mockoon." },
     "about": { "title": "About 1kB", "description": "A team of developers based in Luxembourg, building modern applications and services." },
     "articles": { "title": "Articles", "description": "Articles from 1kB." },
-    "solutions": { "title": "Our services", "description": "Application and MVP development, AI-assisted development guidance, code and security audits, and hosting and stack management." },
+    "solutions": { "title": "Our services", "description": "Application and MVP development, AI-assisted development guidance, code and security audits, hosting and stack management, and on-demand 3D printing." },
     "contact": { "title": "Contact us", "description": "Contact us to get more information about the services we offer. We will be glad to help you." },
     "products": { "title": "Our products - Mockoon", "description": "Discover Mockoon, the easiest and quickest way to design and run mock REST APIs." },
     "privacy": { "title": "Privacy policy", "description": "1kB's privacy policy." },
