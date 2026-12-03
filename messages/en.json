@@ -14,7 +14,7 @@
       "copyright": "All rights reserved.", "tagline": "Software built for the people who use it—and the teams who maintain it."
     }
   },
-  "insights": { "title": "Articles", "subtitle": "Perspectives on software engineering, AI-assisted development, and security.", "readMore": "Read more" },
+  "insights": { "title": "Articles", "subtitle": "Perspectives on software engineering, open source, AI-assisted development, and security.", "readMore": "Read more" },
   "solutions": {
     "index": {
       "hero": { "badge": "From idea to production", "title": "Our services", "subtitle": "Build your application, review its code and security, keep your stack running, or print functional prototypes and enclosures. We also guide AI-assisted development and audit AI-generated applications." },

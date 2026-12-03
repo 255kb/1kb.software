@@ -1,0 +1,39 @@
+---
+slug: ai-and-the-future-of-open-source-maintenance
+title: "AI is forcing open source to rethink how software gets maintained"
+excerpt: "Daily vulnerability alerts, AI-generated clones, and projects resistant to new tooling are putting open-source maintenance at a crossroads. Why shared, battle-tested software still matters."
+date: "2026-12-01"
+tag: "Open Source"
+---
+
+Open-source maintenance has never been easy, and the past two years have made the job noticeably heavier. Maintainers now deal with two simultaneous shifts: a rising flood of automated security and bug reports on one side, and users wondering whether they even need third-party libraries anymore when AI can generate a replacement in an afternoon.
+
+## Vulnerability fatigue and the temptation to "just generate it"
+
+Spend time looking after any widely used package today and you quickly notice the daily churn. Automated scanners, dependency bots, and AI-assisted security reports uncover vulnerabilities every day—some genuine, many noisy or misclassified. Triaging them, assessing real-world impact, updating transitive dependencies, and cutting patch releases takes steady attention.
+
+At the same time, AI coding assistants have lowered the barrier to writing bespoke utilities from scratch. Instead of reading documentation, evaluating three competing packages, or waiting for an upstream fix, teams increasingly prompt an assistant to build a small tailored solution directly inside their codebase.
+
+That reflex makes sense for glue code and narrow internal helpers. Yet it has also started spilling over into domains where teams casually try to "vibe code" replacements for tools that have been tested and hardened in production for ten or fifteen years.
+
+## When projects resist change, irrelevance creeps in
+
+Meanwhile, some open-source communities have reacted defensively to AI. Faced with low-effort, AI-generated pull requests and spam issues, a number of projects have banned AI-assisted tooling altogether or stayed firmly attached to slow, manual workflows.
+
+The frustration behind those bans is understandable: reviewing sloppy, unverified patches wastes maintainer time. Still, turning away from AI tooling completely carries a real risk. While maintainers struggle under growing backlogs, slow release cycles, and unresolved tickets, the cost of generating custom alternatives keeps dropping.
+
+If a widely used project becomes sluggish to adapt while individuals and companies can generate a passable substitute in hours, users quietly drift away. Projects that refuse to rethink their maintenance workflows risk becoming irrelevant simply because their pace can no longer match what teams expect.
+
+## Why millions of private clones are a dead end
+
+Even so, a world where every team maintains its own AI-generated version of common software is unsustainable.
+
+Battle-tested open-source applications earned their reliability the hard way: through thousands of real deployments, obscure edge cases, security reviews, performance regressions caught by users, and years of incremental fixes. A custom clone generated in a single afternoon rarely accounts for concurrency bugs, malformed inputs, backwards compatibility, or subtle security flaws.
+
+If a million organizations each generate and maintain their own private implementation of the same tool, nobody shares fixes anymore. Every vulnerability has to be discovered and patched a million separate times, usually by teams who never wanted to be in the business of maintaining infrastructure software in the first place.
+
+## Rethinking maintenance for what comes next
+
+We still need shared, broadly used open-source applications maintained for the long run. Collective scrutiny and shared bug fixes remain far healthier than millions of fragile, isolated rewrites.
+
+Getting there requires movement from both sides. Maintainers can use AI thoughtfully inside their own workflows—to triage noise, draft tests, spot regressions, and keep dependency hygiene manageable—while holding high standards for review and security. And companies using open source need to recognize that shared, battle-tested software only survives if it stays funded and actively maintained rather than being abandoned to burnout or replaced by disposable code.

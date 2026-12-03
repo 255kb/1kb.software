@@ -14,7 +14,7 @@
       "copyright": "Tous droits réservés.", "tagline": "Des logiciels conçus pour vos utilisateurs et maintenables dans la durée."
     }
   },
-  "insights": { "title": "Articles", "subtitle": "Réflexions sur l'ingénierie logicielle, le développement assisté par IA et la sécurité.", "readMore": "En savoir plus" },
+  "insights": { "title": "Articles", "subtitle": "Réflexions sur l'ingénierie logicielle, l'open source, le développement assisté par IA et la sécurité.", "readMore": "En savoir plus" },
   "solutions": {
     "index": {
       "hero": { "badge": "De l'idée à la production", "title": "Nos services", "subtitle": "Développez votre application, sécurisez votre code, fiabilisez votre exploitation ou imprimez vos prototypes et boîtiers en 3D. Nous accompagnons aussi vos projets assistés par IA et auditons les applications générées par IA." },
