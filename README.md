@@ -33,7 +33,7 @@ npm run dev
 | About | `/en/about`, `/fr/a-propos` |
 | Contact | `/[locale]/contact` |
 
-English and French UI text and course summaries live in `messages/`. About, services, contact and legal content uses the MDX system in `content/`. Former AI articles and solution content have been removed. Article routes remain available with an empty listing for future content.
+English and French UI text and course summaries live in `messages/`. About, services, contact, articles and legal content uses the MDX system in `content/`. Former AI articles and solution content were removed; new articles live in `content/articles/` and are served at `/[locale]/articles` and `/[locale]/articles/[slug]`.
 
 Services comprise application and MVP development (including AI-assisted development guidance), code and security audits (including AI-generated applications), hosting and stack management, and on-demand 3D printing. Application and MVP development share one page. Hosting detail routes are `/en/services/hosting-management` and `/fr/services/hebergement-gestion`, and 3D printing detail routes are `/en/services/3d-printing` and `/fr/services/impression-3d`. Audit scope, active security checks and operational support terms are agreed for each engagement.
 

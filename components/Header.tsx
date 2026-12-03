@@ -9,6 +9,7 @@ import MobileMenu from "./MobileMenu";
 const navItems = [
   { key: "products", href: "/products" },
   { key: "training", href: "/training" },
+  { key: "articles", href: "/articles" },
 ] as const;
 
 type SolutionItem = {

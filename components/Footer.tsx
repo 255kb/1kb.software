@@ -12,7 +12,7 @@ const footerGroups = [
   },
   {
     titleKey: "footer.columns.resources",
-    links: ["products", "contactUs"],
+    links: ["products", "articles", "contactUs"],
   },
   {
     titleKey: "footer.columns.legal",
@@ -29,6 +29,7 @@ export default function Footer({ locale }: { locale: string }) {
     methodology: "/training",
     solutions: "/services",
     products: "/products",
+    articles: "/articles",
     contactUs: "/contact",
     privacy: "/privacy",
     terms: "/terms",

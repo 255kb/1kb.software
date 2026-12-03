@@ -2,7 +2,7 @@
   "common": {
     "language": { "fr": "Français", "en": "Anglais", "switchToFr": "Passer en français", "switchToEn": "Passer en anglais" },
     "nav": {
-      "solutions": "Services", "products": "Produits", "training": "Formations", "about": "À propos", "contact": "Contact",
+      "solutions": "Services", "products": "Produits", "training": "Formations", "articles": "Articles", "about": "À propos", "contact": "Contact",
       "openMenu": "Ouvrir le menu", "closeMenu": "Fermer le menu", "navigation": "Navigation",
       "solutionsMenu": { "benefits": "Nos services", "items": { "applicationDevelopment": "Applications et MVP", "codeAudit": "Audits de code et de sécurité", "hostingManagement": "Hébergement et gestion", "printing3d": "Impression 3D" } }
     },
@@ -10,11 +10,11 @@
     "footer": {
       "description": "Une équipe de développeurs basée au Luxembourg, spécialisée dans les applications web et mobiles, les API et la formation.",
       "columns": { "company": "Entreprise", "resources": "Produits et contact", "legal": "Informations légales" },
-      "links": { "about": "À propos", "methodology": "Formations", "solutions": "Services", "products": "Mockoon", "contactUs": "Nous contacter", "privacy": "Confidentialité", "terms": "Conditions" },
+      "links": { "about": "À propos", "methodology": "Formations", "solutions": "Services", "products": "Mockoon", "articles": "Articles", "contactUs": "Nous contacter", "privacy": "Confidentialité", "terms": "Conditions" },
       "copyright": "Tous droits réservés.", "tagline": "Des logiciels conçus pour vos utilisateurs et maintenables dans la durée."
     }
   },
-  "insights": { "title": "Articles", "subtitle": "Aucun article n'est publié pour le moment.", "readMore": "En savoir plus" },
+  "insights": { "title": "Articles", "subtitle": "Réflexions sur l'ingénierie logicielle, le développement assisté par IA et la sécurité.", "readMore": "En savoir plus" },
   "solutions": {
     "index": {
       "hero": { "badge": "De l'idée à la production", "title": "Nos services", "subtitle": "Développez votre application, sécurisez votre code, fiabilisez votre exploitation ou imprimez vos prototypes et boîtiers en 3D. Nous accompagnons aussi vos projets assistés par IA et auditons les applications générées par IA." },

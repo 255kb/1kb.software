@@ -152,7 +152,7 @@ All cards share: `rounded-2xl border border-zinc-100 bg-white dark:border-zinc-8
 
 - **Offering / Service / Value prop / Course cards** — `SectionIcon` + title + body (+ optional metadata and CTA link/button). Padding: `p-6` or `p-8`.
 - **Outcome cards (`LandingOutcomes`)** — `rounded-xl`, `SectionIcon` (`check`) + body. Padding: `p-5`.
-- **Article cards (`ArticleCard`)** — image (or gradient placeholder) + tag + title + excerpt + read more link. Hover: `hover:shadow-lg`.
+- **Article cards (`ArticleCard`)** — tag + title + excerpt + read more link. Hover: `hover:shadow-lg`.
 - **Testimonial card (Home)** — client logo + blockquote + figcaption with circular avatar photo.
 - **About cards (`AboutMission`, `AboutWho`)** — `SectionIcon` + title + body or bullet list. Padding: `p-8`.
 

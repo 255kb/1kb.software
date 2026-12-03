@@ -2,7 +2,7 @@
   "common": {
     "language": { "fr": "French", "en": "English", "switchToFr": "Switch to French", "switchToEn": "Switch to English" },
     "nav": {
-      "solutions": "Services", "products": "Products", "training": "Training", "about": "About", "contact": "Contact",
+      "solutions": "Services", "products": "Products", "training": "Training", "articles": "Articles", "about": "About", "contact": "Contact",
       "openMenu": "Open menu", "closeMenu": "Close menu", "navigation": "Navigation",
       "solutionsMenu": { "benefits": "Our services", "items": { "applicationDevelopment": "Applications & MVPs", "codeAudit": "Code & security audits", "hostingManagement": "Hosting & management", "printing3d": "3D printing" } }
     },
@@ -10,11 +10,11 @@
     "footer": {
       "description": "Luxembourg-based software engineers building web and mobile applications, APIs, and developer tools.",
       "columns": { "company": "Company", "resources": "Products & contact", "legal": "Legal" },
-      "links": { "about": "About", "methodology": "Training", "solutions": "Services", "products": "Mockoon", "contactUs": "Contact us", "privacy": "Privacy", "terms": "Terms" },
+      "links": { "about": "About", "methodology": "Training", "solutions": "Services", "products": "Mockoon", "articles": "Articles", "contactUs": "Contact us", "privacy": "Privacy", "terms": "Terms" },
       "copyright": "All rights reserved.", "tagline": "Software built for the people who use it—and the teams who maintain it."
     }
   },
-  "insights": { "title": "Articles", "subtitle": "No articles are published yet.", "readMore": "Read more" },
+  "insights": { "title": "Articles", "subtitle": "Perspectives on software engineering, AI-assisted development, and security.", "readMore": "Read more" },
   "solutions": {
     "index": {
       "hero": { "badge": "From idea to production", "title": "Our services", "subtitle": "Build your application, review its code and security, keep your stack running, or print functional prototypes and enclosures. We also guide AI-assisted development and audit AI-generated applications." },
