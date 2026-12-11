@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 const serviceCards = [
   { key: "applicationDevelopment", slug: "application-development", icon: "code" },
   { key: "codeAudit", slug: "code-audit", icon: "check" },
+  { key: "regulatoryCompliance", slug: "regulatory-compliance", icon: "shield" },
   { key: "hostingManagement", slug: "hosting-management", icon: "server" },
   { key: "printing3d", slug: "3d-printing", icon: "cube" },
 ] as const;

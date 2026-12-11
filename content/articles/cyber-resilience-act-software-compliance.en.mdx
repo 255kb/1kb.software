@@ -1,0 +1,72 @@
+---
+slug: cyber-resilience-act-software-compliance
+title: "Preparing software for the EU Cyber Resilience Act: practical requirements and lessons from Mockoon"
+excerpt: "A factual overview of CRA timelines, SBOMs, vulnerability handling, and mandatory reporting, alongside the concrete security practices we implemented on Mockoon."
+date: "2026-12-11"
+tag: "Regulation"
+---
+
+The EU Cyber Resilience Act (CRA, Regulation (EU) 2024/2847) introduces binding cybersecurity rules for products with digital elements—both hardware and software—made available on the European market. It moves cybersecurity from a voluntary best practice to a legal condition for shipping commercial software in the EU.
+
+For software teams and product companies, the timelines are no longer distant:
+
+- **10 December 2024:** The regulation entered into force.
+- **11 September 2026:** Reporting obligations for actively exploited vulnerabilities and severe security incidents took effect for manufacturers.
+- **11 December 2027:** Full application begins, covering Annex I product requirements, vulnerability-handling processes, conformity assessment, CE marking, and open-source software steward obligations.
+
+## What the CRA actually requires from software products
+
+The regulation focuses on two areas: how the product is built (Annex I, Part I) and how vulnerabilities are handled over its lifetime (Annex I, Part II).
+
+### 1. Security by design and by default
+
+Before placing software on the market, manufacturers must carry out a cybersecurity risk assessment and design the product accordingly:
+
+- Ship without known exploitable vulnerabilities at release time.
+- Use secure-by-default configurations, with the option to reset to a secure state.
+- Enforce authentication, access control, and data protection (confidentiality and integrity) appropriate to the product's risks.
+- Minimize the attack surface, including limiting unused ports, interfaces, and unnecessary data collection.
+- Record and monitor security-relevant activity where applicable, and provide a way for users to remove data or settings cleanly.
+
+### 2. Vulnerability handling, SBOMs, and support periods
+
+Compliance does not stop on release day. Throughout a clearly declared **support period** (five years is the standard baseline unless the product is expected to be used for a shorter period), the manufacturer must:
+
+- Maintain a **Software Bill of Materials (SBOM)** in a machine-readable format covering at least top-level dependencies, and use it to track vulnerabilities. The CRA requires producing and maintaining the SBOM for authorities and vulnerability handling; publishing it is optional.
+- Address and remediate discovered vulnerabilities without delay, and deliver security updates free of charge—separately from new feature updates where possible.
+- Provide a public contact point and a **coordinated vulnerability disclosure policy** so researchers and users know how to report issues privately.
+- Share information about fixed vulnerabilities once updates are available, including affected versions, impact, and upgrade guidance.
+- Run regular security testing and reviews on the codebase and release artifacts.
+
+### 3. Mandatory 24h / 72h incident and exploitation reporting
+
+Since September 2026, manufacturers must notify ENISA and their national CSIRT via the CRA Single Reporting Platform whenever they become aware of an **actively exploited vulnerability** in their product or a **severe incident** affecting its security:
+
+- An **early warning** within **24 hours** of becoming aware.
+- A **full vulnerability or incident notification** within **72 hours**.
+- A **final report** within **14 days** after a corrective measure is available (for actively exploited vulnerabilities) or within **one month** of the 72-hour notification (for severe incidents).
+
+### 4. Where open-source software sits
+
+Non-commercial open-source development outside a commercial activity is excluded from the manufacturer obligations. However, two nuances matter in practice:
+
+- **Commercial products using open source:** If a company ships a commercial product or service incorporating open-source libraries, that company is responsible for the security and CRA compliance of the overall product, including verifying and tracking its third-party components.
+- **Open-source software stewards:** Organizations that systematically support the development of open-source projects intended for commercial activities carry specific duties around cybersecurity policies, cooperation with authorities, and vulnerability reporting (with reporting obligations taking effect on 11 December 2027).
+
+## Putting these principles into practice on Mockoon
+
+Working on [Mockoon](/en/products)—which includes an open-source desktop app, CLI, and Docker image alongside the commercial self-hosted Mockoon Pro platform—meant treating vulnerability handling and supply-chain transparency as part of routine engineering work.
+
+Earlier in 2026, we participated in the third cohort of the **GitHub Secure Open Source Fund**, using the program to audit our repositories and formalize our security processes. Several concrete steps we took align directly with what the CRA expects:
+
+- **A public security policy and Incident Response Process:** We maintain a documented process covering private reporting (`security@mockoon.com` with a 48-hour response target), triage and reproduction, severity assessment, patch review, scoping of affected versions, and public disclosure. Publishing this workflow clarifies expectations for both reporters and enterprise users.
+- **Transparent advisories and CVE tracking:** When a vulnerability is confirmed and fixed, we publish a GitHub Security Advisory (GHSA), request a CVE identifier when appropriate, and reference the fix in our release notes. Users need clear version boundaries to know whether they are affected and what version to upgrade to.
+- **Shipping SBOMs with releases:** Starting with Mockoon v9.4.0, we began generating and including a Software Bill of Materials with our releases. Downstream teams increasingly ask for SBOMs to run their own dependency checks without reverse-engineering what was bundled.
+- **Locking down the build and supply chain:** Vulnerabilities also enter through build pipelines. We enforced MFA across the organization, restricted GitHub Actions workflow permissions to least privilege, pinned runner versions, enabled branch protection with mandatory reviews, and configured CodeQL, Dependabot, secret scanning, and npm trusted publishing.
+- **Smaller, more regular releases:** We moved to a monthly-to-bi-monthly release cadence. Security fixes only protect users once they are packaged, tested, and published; keeping releases small makes regressions easier to spot and patches faster to ship.
+
+## Treating compliance as engineering hygiene
+
+These practices are useful even without a regulation requiring them. Knowing what dependencies are in a release, securing CI pipelines, responding to security reports on time, and publishing clear advisories are straightforward ways to reduce risk for users.
+
+With the December 2027 deadline approaching—and reporting rules already active since September 2026—teams building or distributing software in Europe should fold SBOM generation, dependency tracking, and vulnerability disclosure into their normal release process. If you need help auditing an existing codebase or setting up the technical pieces for [regulatory compliance](/en/services/regulatory-compliance), we can review your stack and implement the engineering controls alongside your legal counsel.

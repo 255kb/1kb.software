@@ -1,0 +1,72 @@
+---
+slug: cyber-resilience-act-software-compliance
+title: "Préparer ses logiciels au Cyber Resilience Act (CRA) : points clés et retour d'expérience avec Mockoon"
+excerpt: "Calendrier d'application, SBOM, gestion des vulnérabilités et notification obligatoire : les obligations concrètes du CRA et les pratiques mises en place sur Mockoon."
+date: "2026-12-11"
+tag: "Réglementation"
+---
+
+Le Cyber Resilience Act européen (CRA, règlement (UE) 2024/2847) impose des exigences de cybersécurité contraignantes pour les produits comportant des éléments numériques — logiciels comme matériels connectés — mis sur le marché européen. La cybersécurité devient une condition réglementaire pour commercialiser un logiciel dans l'Union européenne.
+
+Pour les éditeurs et les équipes techniques, le calendrier est désormais concret :
+
+- **10 décembre 2024 :** Entrée en vigueur du règlement.
+- **11 septembre 2026 :** Entrée en application de l'obligation de notification des vulnérabilités activement exploitées et des incidents graves pour les fabricants.
+- **11 décembre 2027 :** Application complète du texte, incluant les exigences techniques de l'annexe I, la gestion des vulnérabilités, l'évaluation de conformité, le marquage CE et les obligations propres aux gestionnaires de logiciels open source (« open-source software stewards »).
+
+## Ce que le CRA impose concrètement aux éditeurs
+
+Le règlement repose sur deux piliers : la conception sécurisée du produit (annexe I, partie I) et le suivi des vulnérabilités tout au long de son cycle de vie (annexe I, partie II).
+
+### 1. Sécurité dès la conception et par défaut
+
+Avant de mettre un logiciel sur le marché, le fabricant doit réaliser une analyse de risques de cybersécurité et appliquer plusieurs principes techniques :
+
+- Livrer le produit sans vulnérabilité exploitable connue au moment de la mise sur le marché.
+- Fournir une configuration sécurisée par défaut, avec la possibilité de rétablir cet état initial.
+- Protéger l'accès et les données via des mécanismes d'authentification, de contrôle d'accès et de chiffrement adaptés au niveau de risque.
+- Réduire la surface d'attaque, notamment en limitant les interfaces, ports ou services inutiles et en restreignant la collecte de données au strict nécessaire.
+- Journaliser les événements liés à la sécurité lorsque cela est pertinent et permettre à l'utilisateur de supprimer proprement ses données et réglages.
+
+### 2. Gestion des vulnérabilités, SBOM et durée de support
+
+Les obligations se poursuivent après la sortie du produit. Pendant toute une **période de support** annoncée à l'avance (cinq ans par défaut, sauf si la durée d'utilisation attendue du produit est plus courte), l'éditeur doit :
+
+- Établir et tenir à jour une **nomenclature logicielle (SBOM)** dans un format lisible par machine, couvrant au minimum les dépendances de premier niveau. Le SBOM doit pouvoir être fourni aux autorités et utilisé pour le suivi des failles ; sa publication reste facultative.
+- Traiter et corriger les vulnérabilités détectées sans délai, et fournir gratuitement les mises à jour de sécurité — en les dissociant autant que possible des évolutions fonctionnelles.
+- Mettre en place un point de contact public et une **politique de divulgation coordonnée** afin que chercheurs et utilisateurs puissent signaler une faille en privé.
+- Publier des avis clairs une fois un correctif disponible, en précisant les versions touchées, l'impact et les consignes de mise à jour.
+- Effectuer des tests et revues de sécurité réguliers sur le code et les livrables.
+
+### 3. Notification obligatoire sous 24 h et 72 h
+
+Depuis le 11 septembre 2026, tout fabricant qui constate une **vulnérabilité activement exploitée** dans son produit ou un **incident grave** affectant sa sécurité doit le déclarer sur la plateforme unique de l'ENISA (transmise au CSIRT national) :
+
+- Une **alerte précoce** dans les **24 heures** suivant la prise de connaissance.
+- Une **notification complète** dans les **72 heures**.
+- Un **rapport final** dans les **14 jours** suivant la mise à disposition d'un correctif (pour une vulnérabilité activement exploitée) ou dans un délai d'**un mois** après la notification de 72 heures (pour un incident grave).
+
+### 4. Quelle place pour l'open source ?
+
+Le développement open source mené en dehors de toute activité commerciale reste exclu des obligations applicables aux fabricants. Deux cas méritent toutefois attention :
+
+- **Produits commerciaux intégrant de l'open source :** Une entreprise qui intègre des bibliothèques open source dans un produit ou service commercial assume la responsabilité de la conformité CRA de l'ensemble, y compris pour le suivi de ces composants tiers.
+- **Open-source software stewards :** Les organisations qui soutiennent de façon structurée des projets open source utilisés dans des activités commerciales ont des obligations dédiées en matière de politique de sécurité, de coopération avec les autorités et de notification des incidents (à compter du 11 décembre 2027).
+
+## Ce que nous avons mis en place sur Mockoon
+
+Maintenir [Mockoon](/fr/produits) — composé d'une application de bureau, d'une CLI et d'une image Docker open source, ainsi que de l'offre commerciale auto-hébergée Mockoon Pro — nous a amenés à formaliser ces pratiques bien avant l'échéance finale.
+
+Début 2026, notre participation à la troisième édition du **GitHub Secure Open Source Fund** nous a permis d'auditer nos dépôts et de structurer notre organisation autour de pratiques qui recoupent largement les exigences du CRA :
+
+- **Politique de sécurité et processus de réponse aux incidents :** Nous avons publié une politique claire (`SECURITY.md`) indiquant comment signaler une faille en privé (`security@mockoon.com`, avec accusé de réception sous 48 h) ainsi que les étapes internes de traitement : qualification, reproduction, évaluation de gravité, relecture du correctif, identification des versions concernées et communication publique.
+- **Avis de sécurité publics et suivi CVE :** Lorsqu'une vulnérabilité est confirmée et corrigée, nous publions un avis via GitHub Security Advisories (GHSA), demandons un identifiant CVE si nécessaire et détaillons le correctif dans les notes de version. Les utilisateurs doivent pouvoir vérifier immédiatement s'ils sont exposés et vers quelle version migrer.
+- **Génération de SBOM à chaque sortie :** Depuis la version 9.4.0, nous générons et publions un SBOM avec nos livrables afin que les équipes utilisatrices puissent inspecter les dépendances embarquées sans devoir analyser les paquets manuellement.
+- **Sécurisation de la chaîne de compilation :** La sécurité concerne aussi l'environnement de build. Nous avons généralisé l'authentification multifacteur pour les mainteneurs, restreint les droits des workflows GitHub Actions au strict minimum, figé les versions des runners, activé la protection des branches avec relecture obligatoire, et configuré CodeQL, Dependabot, la détection de secrets et la publication vérifiée sur npm (*trusted publishing*).
+- **Des sorties plus fréquentes et ciblées :** Nous sommes passés à un cycle de publication mensuel à bimestriel. Un correctif ne protège personne tant qu'il reste sur une branche de développement ; des livraisons régulières et de taille maîtrisée réduisent les délais de déploiement.
+
+## Aborder le CRA comme une hygiène technique
+
+Au-delà du cadre réglementaire, la plupart de ces mesures relèvent d'une gestion saine du cycle de vie logiciel : connaître ses dépendances, sécuriser ses chaînes de livraison, traiter les signalements avec rigueur et documenter clairement les correctifs publiés.
+
+Avec les notifications d'incidents déjà en vigueur depuis septembre 2026 et l'échéance de décembre 2027 pour les exigences applicables aux produits, les équipes qui distribuent des logiciels en Europe ont intérêt à intégrer dès maintenant la production de SBOM, le suivi des vulnérabilités et la gestion des mises à jour dans leurs pipelines habituels. Si vous souhaitez vérifier l'état de votre base de code ou mettre en place ces briques techniques, nous intervenons sur la [conformité réglementaire](/fr/services/conformite-reglementaire) et les [audits de code et de sécurité](/fr/services/audit-code), en lien avec vos conseillers juridiques.

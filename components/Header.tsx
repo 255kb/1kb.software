@@ -23,6 +23,7 @@ const solutionGroups: { titleKey: string; items: SolutionItem[] }[] = [
     items: [
       { key: "applicationDevelopment", canonicalSlug: "application-development" },
       { key: "codeAudit", canonicalSlug: "code-audit" },
+      { key: "regulatoryCompliance", canonicalSlug: "regulatory-compliance" },
       { key: "hostingManagement", canonicalSlug: "hosting-management" },
       { key: "printing3d", canonicalSlug: "3d-printing" },
     ],
