@@ -1,0 +1,61 @@
+---
+slug: threat-modeling-and-attack-surface-in-vibe-coded-apps
+title: "Why working vibe-coded apps still fail security: threat modeling and attack surface"
+excerpt: "An LLM can turn a prompt into a polished, working application in minutes—while quietly placing privileged APIs in the browser or generating brittle key-handling code. Why threat modeling matters before launch."
+date: "2026-12-17"
+tag: "Security"
+---
+
+When building an application with an LLM, you usually get what you ask for. If you prompt for a clean dashboard, a user onboarding flow, or a button that triggers a server action, the model quickly produces code that compiles, looks coherent, and passes a first test in the browser.
+
+The problem starts when a prompt asks for the wrong architecture or leaves security boundaries unstated. An LLM optimizes for making the requested behavior work right now. Unless you explicitly state what must stay on the server, it often takes the shortest path across the stack—producing an application that works well in the browser while exposing sensitive parts of your backend.
+
+## Working features built on risky architecture
+
+Two patterns show up frequently when reviewing applications built quickly through prompts:
+
+- **Calling privileged APIs directly from the frontend:** Suppose you ask an assistant to build a customer portal that fetches account records, sends transactional emails, or updates billing plans. Without clear backend boundaries, an LLM will often import the service SDK into a React component or browser script and put an admin key or service token into client-side environment variables. Everything works during your test. At the same time, anyone opening the browser developer tools can copy that credential and call the underlying API with full admin access.
+- **Generating SSH keys or running system commands in custom code:** Suppose you ask for a feature that connects to a server, deploys code, or provisions access by generating SSH keys on the fly. The model may write custom key-generation routines, store private keys unencrypted in the database, pass key material through HTTP payloads, or shell out to `ssh` and `ssh-keygen` with parameters derived from user input. Even if the feature works on the first try, the app now contains hand-rolled key handling, overly broad server access, and command-injection risks.
+
+In both cases, the interface looks finished and the workflow succeeds. The risk comes from where the logic runs and how sensitive access is exposed.
+
+## Attack surface, attack vectors, and threat modeling in plain terms
+
+You do not need formal security paperwork to spot these risks—just three practical concepts:
+
+### 1. Attack surface
+
+Your **attack surface** is every point where someone can interact with—or inspect—your application. That includes public web pages, API routes, client-side JavaScript bundles, third-party webhooks, file uploads, background jobs, admin endpoints, and server connections such as SSH.
+
+When iterating quickly with prompts, the attack surface tends to grow unnoticed. Every time you ask the model to "add a quick endpoint," "connect to this third-party service," or "let admins run this script," new entry points and credentials appear in the codebase.
+
+### 2. Attack vectors
+
+An **attack vector** is a concrete path an attacker uses to exploit one of those entry points. Common examples in AI-generated code include:
+
+- **Direct API calls bypassing the UI:** The frontend hides an admin button, yet the backend route never checks the caller's role—anyone can send a `curl` request directly to the endpoint.
+- **Credential extraction from client bundles:** API keys, database URLs, or service tokens shipped to the browser give attackers direct access to external services.
+- **Injection through shell or database helpers:** Dynamically assembled SSH commands, CLI wrappers, or raw SQL queries let crafted input execute unintended operations.
+- **Overly broad tokens and keys:** A single static SSH key or root API token shared across features turns a minor leak in one screen into full access to your infrastructure.
+
+### 3. Threat modeling
+
+**Threat modeling** simply means stepping back from the UI and asking what can go wrong at each sensitive exchange. Before accepting generated code for an important workflow, four questions go a long way:
+
+1. **What needs protecting?** User data, payment records, private keys, admin actions, or access to connected servers.
+2. **Where is the line between client and server?** Everything running in the browser belongs to the user, including any check or variable inside JavaScript. Sensitive logic and secrets belong strictly on the server.
+3. **What happens if someone ignores the interface?** Assume anyone can send arbitrary HTTP requests directly to every endpoint, with modified IDs, missing fields, or another user's session cookie.
+4. **What happens if one component is compromised?** If one token leaks or one service is abused, does the impact stay limited to a single action or expose the entire server?
+
+## Practical habits when building with an LLM
+
+Thinking through threats does not mean abandoning AI tools. A few upfront constraints change the quality of what the model generates:
+
+- **State server boundaries in the prompt:** Specify what must run on the server, which user roles are allowed, and which credentials must never reach the client bundle.
+- **Avoid custom key management and shell execution:** Instead of having an app generate SSH keys or invoke server binaries, use established identity providers, short-lived scoped tokens, and managed platform APIs.
+- **Inspect network requests and server routes alongside the UI:** After generating a feature, look at what the browser actually receives and sends, and verify every backend route enforces authentication and authorization on the server.
+- **Keep the surface small:** Remove unused test endpoints, debug routes, and unnecessary third-party integrations before putting real users or data into the system.
+
+An interface that works in the browser only proves the happy path. Reviewing your attack surface and threat model early keeps the shortcuts an LLM takes from turning into production vulnerabilities.
+
+If you are building an application with AI tools and want an outside look at its architecture and security before launch, we can help through a [code and security audit](/en/services/code-audit) or [AI-assisted development guidance](/en/services/application-development). [Contact us](/en/contact) to talk through your project.

@@ -1,0 +1,61 @@
+---
+slug: threat-modeling-and-attack-surface-in-vibe-coded-apps
+title: "Modélisation des menaces et surface d'attaque : les risques du « vibe coding »"
+excerpt: "Un LLM peut générer rapidement une application propre et fonctionnelle, tout en appelant des API d'administration depuis le navigateur ou en bricolant la gestion de clés SSH. Comment évaluer les menaces avant la mise en production."
+date: "2026-12-17"
+tag: "Sécurité"
+---
+
+Lorsqu'on développe une application avec un LLM, le modèle exécute fidèlement ce qu'on lui demande. Pour un tableau de bord, un parcours d'inscription ou un bouton qui déclenche une action sur un serveur, il génère rapidement un code qui compile, semble propre et fonctionne dès le premier test dans le navigateur.
+
+Le problème survient lorsque le prompt oriente vers une mauvaise architecture ou laisse les règles de sécurité implicites. Un LLM cherche avant tout à obtenir le comportement demandé par le chemin le plus court. Si vous ne précisez pas ce qui doit rester strictement côté serveur, il prend souvent le raccourci le plus direct — produisant une application qui fonctionne bien à l'écran, mais repose sur des choix fragiles.
+
+## Des fonctionnalités qui marchent, mais une architecture exposée
+
+Deux situations reviennent fréquemment lors de l'audit d'applications construites rapidement par prompts successifs :
+
+- **Appeler des API d'administration directement depuis le navigateur :** Imaginons que vous demandiez à l'assistant d'ajouter un espace client pour consulter des comptes, envoyer des emails transactionnels ou modifier un abonnement. Sans cadrage précis sur le backend, le modèle importe parfois le SDK du fournisseur directement dans un composant frontend, avec une clé d'administration ou un token de service dans les variables exposées au client. Pendant vos tests, tout fonctionne. En réalité, n'importe quel visiteur peut ouvrir les outils de développement du navigateur, récupérer cette clé et accéder directement à l'API avec tous les droits administrateur.
+- **Générer des clés SSH ou lancer des commandes système depuis l'application :** Imaginons une fonctionnalité chargée de se connecter à un serveur distant, de déployer un service ou de créer des accès en générant des clés SSH à la volée. Le modèle peut écrire sa propre logique de génération de clés, stocker des clés privées en clair en base de données, faire transiter des secrets dans les requêtes HTTP ou appeler `ssh` et `ssh-keygen` avec des paramètres issus de saisies utilisateur. Même si la fonctionnalité marche du premier coup, vous vous retrouvez avec une gestion de clés bricolée, des droits trop étendus sur le serveur et des risques d'injection de commandes.
+
+Dans ces deux cas, l'interface est soignée et le parcours aboutit. Le problème vient de la répartition entre client et serveur et de la manière dont les accès sensibles sont exposés.
+
+## Surface d'attaque, vecteurs d'attaque et modélisation des menaces
+
+Inutile de rédiger des dossiers complexes pour repérer ces risques. Trois notions simples suffisent pour garder la maîtrise de l'architecture :
+
+### 1. La surface d'attaque
+
+La **surface d'attaque** regroupe tout ce qu'une personne extérieure — ou un utilisateur connecté — peut solliciter ou inspecter dans votre application : pages publiques, routes d'API, code JavaScript envoyé au navigateur, webhooks, uploads de fichiers, tâches planifiées, interfaces d'administration et connexions vers vos serveurs (comme SSH).
+
+Avec le vibe coding, cette surface s'élargit souvent sans qu'on s'en rende compte. Chaque fois qu'on demande au modèle d'« ajouter une petite route », de « brancher ce service externe » ou de « permettre à l'admin de lancer ce script », de nouveaux points d'entrée et de nouveaux secrets apparaissent dans le code.
+
+### 2. Les vecteurs d'attaque
+
+Un **vecteur d'attaque** désigne le chemin concret emprunté pour exploiter l'un de ces points d'entrée. Dans le code généré par IA, on retrouve régulièrement :
+
+- **Des appels d'API qui contournent l'interface :** Le bouton d'administration est masqué à l'écran, mais la route serveur ne vérifie aucun rôle — une simple requête `curl` suffit à déclencher l'action.
+- **Des secrets récupérables dans le navigateur :** Clés d'API, URL de connexion à la base de données ou tokens de service intégrés au code frontend donnent un accès direct aux services tiers.
+- **Des injections via des commandes shell ou des requêtes dynamiques :** Des commandes SSH construites par concaténation de chaînes, des scripts système ou des requêtes SQL non paramétrées permettent d'exécuter des instructions imprévues.
+- **Des accès trop larges :** Une clé SSH unique ou un token administrateur partagé entre plusieurs modules suffit pour qu'une fuite mineure compromette toute l'infrastructure.
+
+### 3. La modélisation des menaces
+
+**Modéliser les menaces** consiste simplement à prendre du recul par rapport à l'interface et à se demander ce qui peut mal tourner à chaque échange sensible. Avant de valider le code généré pour un parcours critique, quatre questions permettent déjà de repérer l'essentiel des risques :
+
+1. **Qu'est-ce qu'il faut protéger ?** Données clients, informations de facturation, clés privées, actions d'administration ou accès aux serveurs.
+2. **Où se situe la séparation entre client et serveur ?** Tout ce qui tourne dans le navigateur est entre les mains de l'utilisateur, y compris les vérifications JavaScript et les variables chargées côté client. La logique sensible et les secrets doivent rester exclusivement sur le serveur.
+3. **Que se passe-t-il si l'on ignore l'interface ?** Partez du principe que n'importe qui peut envoyer directement des requêtes HTTP sur chaque route, en modifiant les identifiants, les champs ou les en-têtes.
+4. **Quel est l'impact si un élément cède ?** Si un token fuite ou qu'un composant est compromis, l'incident reste-t-il limité à une action précise ou touche-t-il tout le serveur ?
+
+## Réflexes pratiques lorsqu'on développe avec un LLM
+
+Prendre ces risques en compte ne remet pas en cause l'usage des assistants de code. Quelques consignes claires améliorent nettement ce que le modèle produit :
+
+- **Définir ce qui reste côté serveur dès le prompt :** Préciser quelle logique tourne sur le serveur, quels rôles sont autorisés et quels secrets ne doivent jamais être envoyés au navigateur.
+- **Éviter de réinventer la gestion de clés ou les appels système :** Plutôt que de générer des clés SSH ou d'appeler des binaires système depuis l'application, mieux vaut s'appuyer sur des mécanismes d'authentification éprouvés, des tokens temporaires à droits limités et les API prévues par vos hébergeurs.
+- **Contrôler les requêtes réseau et les routes serveur en plus de l'interface :** Après chaque fonctionnalité générée, vérifier ce que le navigateur reçoit et envoie réellement, et contrôler que chaque route côté serveur valide l'authentification et les droits.
+- **Réduire l'exposition au strict nécessaire :** Supprimer les endpoints de test, les routes de débogage et les intégrations inutiles avant d'accueillir de vrais utilisateurs ou des données réelles.
+
+Une interface qui répond correctement ne garantit pas la sécurité de l'application : elle valide seulement le cas où tout se passe comme prévu. Identifier sa surface d'attaque et ses risques suffisamment tôt évite que les raccourcis pris par un LLM pour afficher un écran rapidement ne deviennent autant de failles en production.
+
+Si vous construisez une application avec des outils d'IA et souhaitez vérifier son architecture et sa sécurité avant la mise en production, nous pouvons vous accompagner via un [audit de code et de sécurité](/fr/services/audit-code) ou le [pilotage du développement assisté par IA](/fr/services/developpement-applications). [Contactez-nous](/fr/contact) pour faire le point sur votre projet.
